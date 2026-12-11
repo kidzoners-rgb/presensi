@@ -94,6 +94,9 @@ header h2{margin:0;font-size:18px;flex:1}.mb{display:none;border:1px solid var(-
 .ki .chip{font-size:11px;padding:2px 8px;display:inline-block;margin-top:6px}.ki .x{border:0;background:none;color:var(--mu);cursor:pointer;font-size:18px;padding:0 4px;line-height:1}.ki .x:hover{color:var(--er)}
 @media(max-width:600px){.kg{gap:3px}.kd{min-height:44px;padding:4px 5px;border-radius:9px;font-size:13px}.kd small{display:none}.kt h3{font-size:16px}.kn button{padding:0 9px}}
 html[data-t=dark] .kd.h,html[data-t=dark] .kl{background:#3a1512;color:#ffb4ab;border-color:#5a2420}
+.fld{display:block;margin-top:14px}.fld>span{display:block;font-size:13px;color:var(--mu);font-weight:500;margin-bottom:5px}.fld input,.fld select{width:100%;height:42px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg2 .w{grid-column:1/-1}@media(max-width:600px){.fg2{grid-template-columns:1fr}}
+.kpb{background:var(--in);border:1px dashed var(--bd);border-radius:12px;padding:2px 14px 14px;margin-top:16px}.kpm{font-size:12px;color:var(--mu);margin-top:16px}
 .al{background:var(--wa);color:var(--wat);border-radius:12px;padding:12px 14px;margin-bottom:12px}.al.bl{background:#e4efff;color:#1b4a9c}
 html[data-t=dark] .al.bl{background:#102a52;color:#a9c7ff}
 .tg{display:inline-block;background:#00000014;border-radius:8px;padding:1px 8px;margin:3px 4px 0 0;font-weight:600;font-size:13px}
@@ -376,11 +379,11 @@ async function doSave(){$('#ys').disabled=true;try{await api('save',{kelas:S.pK,
 
 /* ---------- data ---------- */
 function vKep(){const k=S.ks||{nama:'',nip:'',gol:'',jab:'Kepala Sekolah',unit:'UPT SPF SD Negeri 101731'};
- const f=(id,l,v,ph)=>`<label class="fld"><span>${l}</span><input id="${id}" value="${esc(v||'')}" placeholder="${esc(ph||'')}"></label>`;
- return`<div class="card" style="max-width:560px;--c1:var(--ac);--c2:var(--ac)"><h3>Data kepala sekolah</h3><p style="color:var(--mu);margin:0">Data ini dipakai otomatis pada surat, rekap absen, dan PDF.${k.diubah?` Terakhir diubah ${wkt(k.diubah)} oleh ${esc(k.oleh)}.`:''}</p>
- <label class="fld"><span>Isi dari Data Guru (opsional)</span><select id="kpick" onchange="kPick(this.value)"><option value="">-- pilih guru untuk mengisi nama dan NIP --</option>${S.guru.map(g=>`<option value="${esc(g.id)}">${esc(g.nama)}</option>`).join('')}</select></label>
- ${f('kn','Nama (beserta gelar)',k.nama,'mis. Sarifuddin, S.Pd')}${f('kp','NIP',k.nip,'mis. 197102101994121002')}${f('kg','Golongan / Ruang',k.gol,'mis. Pembina Tk I, IVb')}${f('kj','Jabatan',k.jab,'Kepala Sekolah')}${f('ku','Unit kerja',k.unit,'UPT SPF SD Negeri 101731')}
- <button class="btn" style="margin-top:16px" onclick="setK()">Simpan perubahan</button></div>`}
+ const f=(id,l,v,ph,w)=>`<label class="fld${w?' w':''}"><span>${l}</span><input id="${id}" value="${esc(v||'')}" placeholder="${esc(ph||'')}"></label>`;
+ return`<div class="card" style="max-width:720px"><h3>Data kepala sekolah</h3><p style="color:var(--mu);margin:0;font-size:14px">Data ini dipakai otomatis pada surat, rekap absen, dan PDF.</p>
+ <div class="kpb"><label class="fld"><span>Isi cepat dari Data Guru (opsional)</span><select id="kpick" onchange="kPick(this.value)"><option value="">-- pilih guru untuk mengisi nama dan NIP --</option>${S.guru.map(g=>`<option value="${esc(g.id)}">${esc(g.nama)}</option>`).join('')}</select></label></div>
+ <div class="fg2">${f('kn','Nama (beserta gelar)',k.nama,'mis. Sarifuddin, S.Pd',1)}${f('kp','NIP',k.nip,'mis. 197102101994121002')}${f('kg','Golongan / Ruang',k.gol,'mis. Pembina Tk I, IVb')}${f('kj','Jabatan',k.jab,'Kepala Sekolah')}${f('ku','Unit kerja',k.unit,'UPT SPF SD Negeri 101731')}</div>
+ <button class="btn" style="margin-top:18px;height:44px;padding:0 22px" onclick="setK()">Simpan perubahan</button>${k.diubah?`<div class="kpm">Terakhir diubah ${wkt(k.diubah)} oleh ${esc(k.oleh)}.</div>`:''}</div>`}
 function kPick(id){const g=S.guru.find(x=>x.id===id);if(!g)return;$('#kn').value=g.nama;$('#kp').value=g.nip||''}
 async function setK(){const v=id=>$('#'+id).value.trim();if(!v('kn'))return toast('Nama kepala sekolah wajib diisi.',1);
  if(!confirm('Simpan data kepala sekolah?\nSurat dan rekap berikutnya akan memakai data ini.'))return;
@@ -463,7 +466,7 @@ function vKal(){const m=S.kM,ad=alld(m),off=(new Date(m+'-01T00:00:00').getDay()
  ad.forEach(d=>{if(K.some(k=>d>=k.mulai&&d<=k.selesai))own.add(d)});
  const y=+m.slice(0,4),tpS=(+m.slice(5)>=7?y:y-1)+'-07-01',tpE=(+m.slice(5)>=7?y+1:y)+'-06-30',L=K.filter(k=>k.selesai>=tpS&&k.mulai<=tpE);
  const cells=Array(off).fill('<div class="kd e"></div>').concat(ad.map(d=>{const n=LIBUR[d],su=new Date(d+'T00:00:00').getDay()===0,c=own.has(d)?'k':(n||su)?'h':'';
-  return`<div class="kd ${c}${d===t?' t':''}" data-d="${d}" title="${esc(n||(su?'Hari Minggu':''))}"${a?` onclick="kPick('${d}')"`:''}><b>${+d.slice(8)}</b>${n?`<small>${esc(n)}</small>`:''}</div>`})).join('');
+  return`<div class="kd ${c}${d===t?' t':''}" data-d="${d}" title="${esc(n||(su?'Hari Minggu':''))}"${a?` onclick="kalPick('${d}')"`:''}><b>${+d.slice(8)}</b>${n?`<small>${esc(n)}</small>`:''}</div>`})).join('');
  const cal=`<div class="card"><div class="kt"><div><h3>${bl(m)}</h3><small>Tahun Pelajaran ${tp(m)}</small></div><div class="sp"></div><div class="kn"><button onclick="kalNav(-1)" aria-label="Bulan sebelumnya">‹</button><button onclick="kalNav(0)">Hari ini</button><button onclick="kalNav(1)" aria-label="Bulan berikutnya">›</button></div></div>
  <div class="kg${a?' ad':''}">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<div class="kh">${x}</div>`).join('')}${cells}</div>
  <div class="klg"><span><i style="background:#b42318"></i>Libur sekolah (Kalender Pendidikan)</span><span><i style="background:#f7c9c3"></i>Libur nasional / Minggu</span><span><i style="box-shadow:inset 0 0 0 2px var(--ac)"></i>Hari ini</span></div>${libHtml(m)}</div>`;
@@ -476,7 +479,7 @@ function vKal(){const m=S.kM,ad=alld(m),off=(new Date(m+'-01T00:00:00').getDay()
  const list=`<div class="card"><h3>Libur sekolah TP. ${tp(m)}</h3>${L.length?L.map(k=>`<div class="ki"><span class="bar"></span><div class="n"><b>${esc(k.ket)}</b><br><small style="color:var(--mu)">${rng(k)}</small><br><span class="chip">${esc(k.jenis)}</span></div>${a?`<button class="x" title="Hapus" onclick="hapusKal('${esc(k.id)}')">✕</button>`:''}</div>`).join(''):'<p style="color:var(--mu);margin:0;font-size:14px">Belum ada libur sekolah untuk tahun pelajaran ini. Libur nasional tetap ditandai otomatis.</p>'}</div>`;
  return`<div class="kw"><div>${cal}</div><div>${form}${list}</div></div>`}
 function kSel(){const a=$('#kMu'),b=$('#kSe');if(!a)return;const s=a.value,e=b.value||s;document.querySelectorAll('.kd[data-d]').forEach(x=>x.classList.toggle('sel',!!s&&x.dataset.d>=s&&x.dataset.d<=e))}
-function kPick(d){const a=$('#kMu'),b=$('#kSe');if(!a)return;if(!a.value||b.value||d<a.value){a.value=d;b.value=''}else b.value=d;kSel();if(!$('#kKe').value)$('#kKe').focus({preventScroll:true})}
+function kalPick(d){const a=$('#kMu'),b=$('#kSe');if(!a)return;if(!a.value||b.value||d<a.value){a.value=d;b.value=''}else b.value=d;kSel();if(!$('#kKe').value)$('#kKe').focus({preventScroll:true})}
 async function addKal(){const mu=$('#kMu').value,se=$('#kSe').value||mu,je=$('#kJe').value,ke=$('#kKe').value.trim();
  if(!mu)return toast('Pilih tanggal mulai.',1);if(se<mu)return toast('Tanggal selesai tidak boleh sebelum tanggal mulai.',1);if(!ke)return toast('Isi keterangan libur.',1);
  if(!confirm('Simpan libur "'+ke+'" ('+(se===mu?tgl(mu):tgl(mu)+' s.d. '+tgl(se))+')?\nPresensi pada tanggal tersebut akan dinonaktifkan.'))return;
