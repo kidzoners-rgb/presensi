@@ -347,13 +347,8 @@ function vDash(){const t=today(),m=t.slice(0,7),a=isA(),mq=a?'':MP(),{mp}=amap(m
  const rk=`<div class="card"><h3>Rekap Kehadiran Siswa${isSub()?' - '+esc(S.user.mapel):''}</h3><small style="color:var(--mu)">Bulan ${bl(m)}. Merah dan tanda - berarti hari libur. Sel kosong berarti belum ada presensi.</small><div class="tw" style="margin-top:8px"><table class="rc"><tr><th class="l">${kr.length>1?'Rombel':'Kelas'}</th>${ad.map(d=>`<th class="${dt(d)}" title="${esc(LIBUR[d]||'')}">${+d.slice(8)}</th>`).join('')}</tr>${body}</table></div>${libHtml(m)}</div>`;
  const lg=k?'':'<div class="lg">'+S.kelas.map(x=>`<span><i style="background:${kc(x)}"></i>${esc(x)}</span>`).join('')+'</div>',ch=k?200:S.kelas.length*30+70;
  return greetCard()+`<div class="hero"><h1>Ruang Kelasku</h1><p>Absen Online Siswa/i SD Negeri 101731</p></div>`+al+`<div class="grid"><div class="stat"><b>${P.length}</b><span>Total siswa</span></div><div class="stat" style="border-color:#2f6fdb"><b>${L}</b><span>Laki-laki</span></div><div class="stat" style="border-color:#ec4899"><b>${P.length-L}</b><span>Perempuan</span></div>${card4}</div>`+rk+
- `<div class="two"><div class="card"><h3>Jenis kelamin${k?' Kelas '+esc(k):''}</h3><canvas id="c1"></canvas></div><div class="card"><h3>Rekap Kehadiran Bulanan ${k?'Kelas '+esc(k):'Semua Rombel'}${isSub()?' - '+esc(S.user.mapel):''}</h3><small style="color:var(--mu)">Bulan ${bl(m)}</small><div style="height:${ch}px;margin-top:8px"><canvas id="c3"></canvas></div>${lg}${pc}</div></div><div class="card"><h3>Statistik Jumlah Siswa</h3><div id="stc"></div></div>`}
+ `<div class="card"><h3>Statistik Jumlah Siswa</h3><div id="stc"></div></div>`}
 function chartsInit(){Chart.defaults.color=getComputedStyle(document.body).color;Chart.defaults.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--bd');
- CH.push(new Chart($('#c1'),{type:'pie',data:{labels:['Laki-laki','Perempuan'],datasets:[{data:S.dl,backgroundColor:['#2f6fdb','#ec4899'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}}));
- const o=(f,x)=>({indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:f}}},scales:{x}});
- if(S.dc){const c=S.dc,n=c.H+c.S+c.I+c.A;
-  CH.push(new Chart($('#c3'),{type:'bar',data:{labels:['Hadir','Sakit','Izin','Alpa'],datasets:[{data:[c.H,c.S,c.I,c.A],backgroundColor:['#12a15f','#d99a00','#2f6fdb','#d92d20'],borderRadius:6}]},options:o(x=>x.raw+' catatan ('+(n?Math.round(x.raw/n*1000)/10:0)+'%)',{beginAtZero:true})}))}
- else CH.push(new Chart($('#c3'),{type:'bar',data:{labels:S.kelas,datasets:[{data:S.dm.map(x=>x.pct),backgroundColor:S.kelas.map(kc),borderRadius:6}]},options:o(x=>{const d=S.dm[x.dataIndex];return d.tt?d.pct+'% hadir ('+d.h+' dari '+d.tt+' catatan)':'Belum ada data'},{min:0,max:100,ticks:{callback:v=>v+'%'}})}));
 stRender();
 }
 
@@ -443,7 +438,7 @@ function stModel(){const t=S.dt.t,byTk=t%2===0,jk=t<2,rk=s=>byTk?tk(s.kelas):s.k
  const rows=keys.map(k=>{const v=cols.map(c=>S.siswa.filter(s=>rk(s)===k&&ck(s)===c).length);return{k,v,n:v.reduce((a,b)=>a+b,0)}});return{rows,cols,rk,ck,byTk,jk}}
 function stHtml(){const M=stModel(),n=M.cols.length,gt=M.rows.reduce((a,r)=>a+r.n,0),ct=M.cols.map((_,j)=>M.rows.reduce((a,r)=>a+r.v[j],0)),pc=(v,t)=>t?Math.round(v/t*100):0;S.stM=M;
  const R=M.rows.map((r,i)=>({...r,i}));if(S.dt.c>=0)R.sort((a,b)=>((S.dt.c<n?a.v[S.dt.c]-b.v[S.dt.c]:a.n-b.n))*S.dt.d);S.stRows=R;
- const cell=(v,t,i,j)=>`<td class="cl" style="--p:${pc(v,t)}%" onclick="drill(${i},${j})"><b>${v}</b><small>${pc(v,t)}%</small></td>`,ar=j=>S.dt.c===j?(S.dt.d<0?' ▼':' ▲'):'';
+ const cell=(v,t,i,j)=>`<td class="cl" style="--p:${pc(v,t)}%" onclick="drill(${i},${j})"><b>${v}</b></td>`,ar=j=>S.dt.c===j?(S.dt.d<0?' ▼':' ▲'):'';
  return`<div class="seg" style="margin-bottom:12px;flex-wrap:wrap">${STT.map((l,i)=>`<button class="${S.dt.t===i?'on':''}" onclick="stTab(${i})">${l}</button>`).join('')}</div>
  <small style="color:var(--mu)">Klik angka untuk melihat daftar siswa. Klik judul kolom untuk mengurutkan.</small>
  <div class="tw" style="margin-top:8px"><table class="rc tb"><tr><th class="l">${M.byTk?'Kelas':'Rombel'}</th>${M.cols.map((c,j)=>`<th class="sorter" onclick="stSort(${j})">${esc(c)}${ar(j)}</th>`).join('')}<th class="sorter" onclick="stSort(${n})">Jumlah${ar(n)}</th></tr>
