@@ -77,11 +77,22 @@ header h2{margin:0;font-size:18px;flex:1}.mb{display:none;border:1px solid var(-
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
 .stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;border-left:5px solid var(--ac)}.stat b{display:block;font-size:26px}.stat span{color:var(--mu);font-size:13px}
 .two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.kg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}.kg .kh{font-size:12px;color:var(--mu);text-align:center;font-weight:600;padding:4px 0}
-.kd{min-height:58px;border:1px solid var(--bd);border-radius:10px;padding:4px 6px;font-size:13px;overflow:hidden;background:var(--card)}.kd small{font-size:10px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.kd.h{background:#fde2e0;color:#b42318;border-color:#f5b5ae}.kd.k{background:#b42318;color:#fff;border-color:#b42318}.kd.t{box-shadow:0 0 0 2px var(--ac)}.kd.e{border:0;background:none}.kg.ad .kd:not(.e){cursor:pointer}
-.kl{margin-top:10px;font-size:13px;color:#b42318;background:#fde2e0;border-radius:10px;padding:8px 12px}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
-.ki{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}.ki .n{flex:1;min-width:160px}
+.kw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:16px;align-items:start}.kw>div>.card:last-child{margin-bottom:0}
+@media(max-width:1000px){.kw{grid-template-columns:1fr}}
+.kt{display:flex;align-items:center;gap:12px;margin-bottom:14px}.kt h3{margin:0;font-size:18px}.kt small{display:block;color:var(--mu);font-size:13px;margin-top:2px}.kt .sp{flex:1}
+.kn{display:flex;gap:6px}.kn button{height:36px;min-width:36px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);cursor:pointer;font-size:14px;padding:0 12px;font-weight:600;white-space:nowrap}.kn button:hover{border-color:var(--ac)}
+.kg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.kg .kh{font-size:12px;color:var(--mu);text-align:center;font-weight:600;padding:2px 0 4px}.kg .kh:last-child{color:#b42318}
+.kd{min-height:74px;border:1px solid var(--bd);border-radius:12px;padding:6px 8px;font-size:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;gap:4px;transition:border-color .15s,box-shadow .15s}
+.kd b{font-weight:600}.kd small{font-size:11px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:auto}
+.kd.h{background:#fdecea;color:#b42318;border-color:#f7c9c3}.kd.k{background:#b42318;color:#fff;border-color:#b42318}.kd.t{box-shadow:inset 0 0 0 2px var(--ac)}.kd.e{border:0;background:none}
+.kd.sel{box-shadow:inset 0 0 0 2px #2f6fdb;border-color:#2f6fdb}.kg.ad .kd:not(.e){cursor:pointer}.kg.ad .kd:not(.e):hover{border-color:var(--ac)}
+.kl{margin-top:14px;font-size:13px;color:#b42318;background:#fdecea;border-radius:10px;padding:10px 12px;line-height:1.5}
+.klg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mu);margin-top:12px}.klg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kfl label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px;font-weight:500}.kfl input,.kfl select{width:100%;height:42px}.kfl .k2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kfl .btn{width:100%;margin-top:16px;height:44px}
+.knote{font-size:12px;color:var(--mu);margin:12px 0 0;line-height:1.5}
+.ki{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd)}.ki:last-child{border:0;padding-bottom:0}.ki .n{flex:1;min-width:0;overflow-wrap:anywhere}.ki .bar{width:4px;align-self:stretch;border-radius:4px;background:#b42318;flex:none}
+.ki .chip{font-size:11px;padding:2px 8px;display:inline-block;margin-top:6px}.ki .x{border:0;background:none;color:var(--mu);cursor:pointer;font-size:18px;padding:0 4px;line-height:1}.ki .x:hover{color:var(--er)}
+@media(max-width:600px){.kg{gap:3px}.kd{min-height:44px;padding:4px 5px;border-radius:9px;font-size:13px}.kd small{display:none}.kt h3{font-size:16px}.kn button{padding:0 9px}}
 html[data-t=dark] .kd.h,html[data-t=dark] .kl{background:#3a1512;color:#ffb4ab;border-color:#5a2420}
 .al{background:var(--wa);color:var(--wat);border-radius:12px;padding:12px 14px;margin-bottom:12px}.al.bl{background:#e4efff;color:#1b4a9c}
 html[data-t=dark] .al.bl{background:#102a52;color:#a9c7ff}
@@ -451,22 +462,26 @@ function drill(i,j){const M=S.stM,rk=i>=0?M.rows[i].k:null,cn=j>=0?M.cols[j]:nul
 /* ---------- kalender pendidikan ---------- */
 const JNS=['Libur Sekolah','Libur Semester','Libur Nasional','Cuti Bersama','Libur Khusus'];
 async function loadKal(){if(!S.kM)S.kM=today().slice(0,7);await loadLibur(+S.kM.slice(0,4));try{S.kal=await api('kal')}catch(e){S.kal=S.kal||[];toast(e.message,1)}}
-async function kalNav(n){const[y,m]=S.kM.split('-').map(Number),d=new Date(y,m-1+n,1);S.kM=d.getFullYear()+'-'+pad(d.getMonth()+1);await loadLibur(d.getFullYear());render()}
+async function kalNav(n){const[y,m]=S.kM.split('-').map(Number),d=n?new Date(y,m-1+n,1):new Date();S.kM=d.getFullYear()+'-'+pad(d.getMonth()+1);await loadLibur(d.getFullYear());render()}
 const rng=k=>k.mulai===k.selesai?tgl(k.mulai):tgl(k.mulai)+' s.d. '+tgl(k.selesai);
 function vKal(){const m=S.kM,ad=alld(m),off=(new Date(m+'-01T00:00:00').getDay()+6)%7,t=today(),a=isA(),K=S.kal||[],own=new Set();
  ad.forEach(d=>{if(K.some(k=>d>=k.mulai&&d<=k.selesai))own.add(d)});
  const y=+m.slice(0,4),tpS=(+m.slice(5)>=7?y:y-1)+'-07-01',tpE=(+m.slice(5)>=7?y+1:y)+'-06-30',L=K.filter(k=>k.selesai>=tpS&&k.mulai<=tpE);
  const cells=Array(off).fill('<div class="kd e"></div>').concat(ad.map(d=>{const n=LIBUR[d],su=new Date(d+'T00:00:00').getDay()===0,c=own.has(d)?'k':(n||su)?'h':'';
-  return`<div class="kd ${c}${d===t?' t':''}" title="${esc(n||(su?'Hari Minggu':''))}"${a?` onclick="kPick('${d}')"`:''}><b>${+d.slice(8)}</b><small>${esc(n||'')}</small></div>`})).join('');
- const form=a?`<div class="card"><h3>Tambah hari libur</h3><p style="color:var(--mu);margin:0">Pada tanggal yang disimpan, presensi tidak dapat diisi dan tanggal tersebut ditandai libur di Rekap Absen serta Rekap Kehadiran Siswa. Klik tanggal pada kalender untuk mengisi otomatis.</p>
- <div class="kf"><label class="fld"><span>Tanggal mulai</span><input type="date" id="kMu"></label><label class="fld"><span>Sampai tanggal (opsional)</span><input type="date" id="kSe"></label>
- <label class="fld"><span>Jenis</span><select id="kJe">${JNS.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="fld"><span>Keterangan</span><input id="kKe" maxlength="100" placeholder="mis. Libur Semester Ganjil"></label></div>
- <button class="btn" id="kBt" style="margin-top:14px" onclick="addKal()">Simpan ke kalender</button></div>`:'';
- return form+`<div class="card"><div class="row"><button class="btn sec sm" onclick="kalNav(-1)">‹</button><b style="flex:1;text-align:center;font-size:17px">${bl(m)}</b><button class="btn sec sm" onclick="kalNav(1)">›</button></div>
+  return`<div class="kd ${c}${d===t?' t':''}" data-d="${d}" title="${esc(n||(su?'Hari Minggu':''))}"${a?` onclick="kPick('${d}')"`:''}><b>${+d.slice(8)}</b>${n?`<small>${esc(n)}</small>`:''}</div>`})).join('');
+ const cal=`<div class="card"><div class="kt"><div><h3>${bl(m)}</h3><small>Tahun Pelajaran ${tp(m)}</small></div><div class="sp"></div><div class="kn"><button onclick="kalNav(-1)" aria-label="Bulan sebelumnya">‹</button><button onclick="kalNav(0)">Hari ini</button><button onclick="kalNav(1)" aria-label="Bulan berikutnya">›</button></div></div>
  <div class="kg${a?' ad':''}">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<div class="kh">${x}</div>`).join('')}${cells}</div>
- <div class="lg" style="margin-top:10px"><span><i style="background:#b42318"></i>Kalender Pendidikan</span><span><i style="background:#f5b5ae"></i>Libur nasional / Minggu</span></div>${libHtml(m)}</div>
- <div class="card"><h3>Daftar libur sekolah TP. ${tp(m)}</h3>${L.length?L.map(k=>`<div class="ki"><div class="n"><b>${esc(k.ket)}</b><br><small style="color:var(--mu)">${rng(k)}</small></div><span class="chip">${esc(k.jenis)}</span>${a?`<button class="btn sec sm" onclick="hapusKal('${esc(k.id)}')">Hapus</button>`:''}</div>`).join(''):'<p style="color:var(--mu);margin:0">Belum ada libur sekolah yang ditambahkan untuk tahun pelajaran ini. Libur nasional tetap ditandai otomatis.</p>'}</div>`}
-function kPick(d){const a=$('#kMu'),b=$('#kSe');if(!a)return;if(!a.value||(b.value&&a.value)||d<a.value){a.value=d;b.value=''}else b.value=d;$('#kKe').focus()}
+ <div class="klg"><span><i style="background:#b42318"></i>Libur sekolah (Kalender Pendidikan)</span><span><i style="background:#f7c9c3"></i>Libur nasional / Minggu</span><span><i style="box-shadow:inset 0 0 0 2px var(--ac)"></i>Hari ini</span></div>${libHtml(m)}</div>`;
+ const form=a?`<div class="card kfl"><h3>Tambah hari libur</h3>
+ <div class="k2"><div><label for="kMu">Tanggal mulai</label><input type="date" id="kMu" onchange="kSel()"></div><div><label for="kSe">Sampai (opsional)</label><input type="date" id="kSe" onchange="kSel()"></div></div>
+ <label for="kJe">Jenis libur</label><select id="kJe">${JNS.map(x=>`<option>${x}</option>`).join('')}</select>
+ <label for="kKe">Keterangan</label><input id="kKe" maxlength="100" placeholder="mis. Libur Semester Ganjil">
+ <button class="btn" id="kBt" onclick="addKal()">Simpan ke kalender</button>
+ <p class="knote">Tip: klik tanggal di kalender untuk mengisi tanggal mulai, klik lagi untuk tanggal selesai. Presensi pada tanggal libur otomatis dinonaktifkan.</p></div>`:'';
+ const list=`<div class="card"><h3>Libur sekolah TP. ${tp(m)}</h3>${L.length?L.map(k=>`<div class="ki"><span class="bar"></span><div class="n"><b>${esc(k.ket)}</b><br><small style="color:var(--mu)">${rng(k)}</small><br><span class="chip">${esc(k.jenis)}</span></div>${a?`<button class="x" title="Hapus" onclick="hapusKal('${esc(k.id)}')">✕</button>`:''}</div>`).join(''):'<p style="color:var(--mu);margin:0;font-size:14px">Belum ada libur sekolah untuk tahun pelajaran ini. Libur nasional tetap ditandai otomatis.</p>'}</div>`;
+ return`<div class="kw"><div>${cal}</div><div>${form}${list}</div></div>`}
+function kSel(){const a=$('#kMu'),b=$('#kSe');if(!a)return;const s=a.value,e=b.value||s;document.querySelectorAll('.kd[data-d]').forEach(x=>x.classList.toggle('sel',!!s&&x.dataset.d>=s&&x.dataset.d<=e))}
+function kPick(d){const a=$('#kMu'),b=$('#kSe');if(!a)return;if(!a.value||b.value||d<a.value){a.value=d;b.value=''}else b.value=d;kSel();if(!$('#kKe').value)$('#kKe').focus({preventScroll:true})}
 async function addKal(){const mu=$('#kMu').value,se=$('#kSe').value||mu,je=$('#kJe').value,ke=$('#kKe').value.trim();
  if(!mu)return toast('Pilih tanggal mulai.',1);if(se<mu)return toast('Tanggal selesai tidak boleh sebelum tanggal mulai.',1);if(!ke)return toast('Isi keterangan libur.',1);
  if(!confirm('Simpan libur "'+ke+'" ('+(se===mu?tgl(mu):tgl(mu)+' s.d. '+tgl(se))+')?\nPresensi pada tanggal tersebut akan dinonaktifkan.'))return;
