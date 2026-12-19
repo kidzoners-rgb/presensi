@@ -1450,12 +1450,29 @@ boot();
   const sem = (iso) => { const [y, m] = (iso || '').split('-').map(Number); if (!y) return null; return m >= 7 ? { tahun: `${y}/${y + 1}`, semester: 'Ganjil' } : { tahun: `${y - 1}/${y}`, semester: 'Genap' }; };
   const setF = (k, v) => { L.d[k] = v; const el = $('#lain_' + k); if (el) el.value = /^\d{4}-\d{2}-\d{2}$/.test(v) ? dmy(v) : v; };
   const autoSem = () => { const r = sem(L.d.tanggal); if (r) { setF('tahun', r.tahun); setF('semester', r.semester); } };
-  // Kelas (angka) dari kelas Romawi; jumlah siswa dihitung per rombel (kelas yang persis sama, mis. IIIA)
-  const autoKelas = () => {
-    const k = (L.d.kelas || '').trim().toUpperCase(); if (!k) return;
-    const roman = k.replace(/[AB]$/, ''); if (ROMAN[roman]) setF('kelasAngka', String(ROMAN[roman]));
-    const n = L.siswa.filter((x) => (x.kelas || '').trim().toUpperCase() === k).length; if (n) setF('jumlah', String(n));
+  // Kolom Kelas di sheet: "IIIA", "VI A", "6A" semuanya dibaca sama. Rombel = IIIA, tingkat = III.
+  const NUM2R = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI' };
+  const normK = (k) => (k || '').toUpperCase().replace(/[\s.\-_]/g, '').replace(/^\d/, (m) => NUM2R[m] || m);
+  const tingkat = (k) => normK(k).replace(/[A-HJ-UWYZ]$/, '');
+  const hitung = () => {
+    const k = normK(L.d.kelas), t = tingkat(L.d.kelas);
+    return { k, t, rombel: L.siswa.filter((x) => normK(x.kelas) === k).length, tk: L.siswa.filter((x) => tingkat(x.kelas) === t).length };
   };
+  function hint() {
+    const el = $('#lainHint'); if (!el) return; const h = hitung();
+    el.textContent = !L.siswa.length ? 'Data siswa belum termuat.' : !h.k ? 'Pilih siswa atau isi kelas agar jumlah dihitung otomatis.'
+      : !h.rombel ? `Kelas "${L.d.kelas}" tidak ditemukan di kolom Kelas sheet. Isi jumlah manual.`
+      : `Dari sheet: kelas ${h.k} = ${h.rombel} siswa · seluruh kelas ${h.t} = ${h.tk} siswa`;
+    ['rombel', 'tingkat'].forEach((m) => { const b = $('#lainM_' + m); if (b) b.className = 'btn !py-1.5 !px-3 text-xs ' + ((L.d.hitung || 'rombel') === m ? 'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300' : 'btn-ghost'); });
+  }
+  // Kelas (angka) dari kelas Romawi; jumlah siswa dihitung dari sheet menurut mode (per rombel / seluruh tingkat)
+  const autoKelas = () => {
+    const h = hitung(); if (!h.k) return hint();
+    const n = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 }[h.t]; if (n) setF('kelasAngka', String(n));
+    const c = (L.d.hitung || 'rombel') === 'tingkat' ? h.tk : h.rombel; if (c) setF('jumlah', String(c));
+    hint();
+  };
+  window.lainMode = (m) => { L.d.hitung = m; autoKelas(); save(); paper(); };
   const blank = () => ({ noSurat: '', tanggal: today(), dasarTgl: '', nama: '', tempat: '', lahir: '', nisn: '', kelas: '', ortu: '',
     peringkat: '1', predikat: 'Umum', jumlah: '', kelasAngka: '', ...(sem(today()) || {}), manual: false, ttd: true, stempel: true });
   const L = { d: blank(), siswa: [], busy: false, msg: '', sub: 'juara' };
@@ -1492,9 +1509,9 @@ boot();
   const label = (x) => `${x.nama} (${x.kelas || '-'})`;
   function pick(v) {
     const x = L.siswa.find((s) => label(s) === v); if (!x) return;
-    const d = L.d, roman = (x.kelas || '').replace(/[AB]$/i, '').toUpperCase();
+    const d = L.d;
     Object.assign(d, { nama: title(x.nama), tempat: title(x.tempat), lahir: x.lahir, nisn: x.nisn, kelas: x.kelas, ortu: title(x.ayah || x.ibu || ''),
-      kelasAngka: ROMAN[roman] ? String(ROMAN[roman]) : d.kelasAngka });
+      });
     autoKelas(); save(); form(); paper();
   }
 
@@ -1541,10 +1558,12 @@ boot();
         <p class="label !mb-0 pt-2">3. Prestasi</p>
         <div class="grid grid-cols-2 gap-3">${txt('Peringkat', 'peringkat')}${txt('Keterangan', 'predikat', 'Umum')}</div>
         <div class="grid grid-cols-2 gap-3">${txt('Jumlah siswa', 'jumlah')}${txt('Kelas (angka)', 'kelasAngka', '6')}</div>
+        <div class="flex gap-2"><button id="lainM_rombel" class="btn !py-1.5 !px-3 text-xs" onclick="lainMode('rombel')">Per rombel</button><button id="lainM_tingkat" class="btn !py-1.5 !px-3 text-xs" onclick="lainMode('tingkat')">Seluruh tingkat</button></div>
+        <p id="lainHint" class="text-xs text-slate-400 -mt-2"></p>
         <div class="grid grid-cols-2 gap-3">${txt('Tahun pelajaran', 'tahun')}${txt('Semester', 'semester', 'Genap')}</div>
         <div class="flex gap-5 pt-1">${chk('Tanda tangan', 'ttd')}${chk('Stempel', 'stempel')}</div>
         <button class="btn btn-ok w-full py-3.5" onclick="lainCetak()">${ic('printer', 18)} Cetak / PDF</button></div>`;
-    icons();
+    hint(); icons();
   }
   function paper() {
     const p = $('#printable-area'); if (!p) return;
@@ -1592,7 +1611,7 @@ boot();
             <div id="printable-area" class="paper-sheet bg-white text-black" style="width:794px;min-height:1123px;padding:1.4cm;font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4"></div>
           </div></div></div></div>`;
     if (!L.d.manual) autoSem();
-    form(); paper(); icons(); requestAnimationFrame(fitPaper);
+    form(); hint(); paper(); icons(); requestAnimationFrame(fitPaper);
     if (!S.guruFresh) { S.guruFresh = true; loadGuru(true); }
     if (!L.loaded) { L.loaded = true; loadSiswa(true); }
   };
