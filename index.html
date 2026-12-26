@@ -186,6 +186,8 @@ body:has(#login:not([hidden])){overflow:hidden;height:100%;padding:0}html:has(#l
 .xsp{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff5;border-top-color:#fff;animation:sp .7s linear infinite}
 @media(min-width:600px){.xo{align-items:center}.xo>div{border-radius:26px;padding-top:22px;animation:xopp .25s cubic-bezier(.2,.9,.3,1.2)}.xo>div:before{display:none}}
 @keyframes xopp{from{opacity:0;transform:scale(.9)}}
+/* kartu ringkasan Dashboard di HP: 2x2 = Laki-laki, Perempuan, Total siswa, Rombel */
+@media(max-width:899px){.grid.dst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dst>.stat{padding:12px 14px}.dst>.stat:nth-child(1){order:3}.dst>.stat:nth-child(2){order:1}.dst>.stat:nth-child(3){order:2}.dst>.stat:nth-child(4){order:4}}
 </style>
 </head>
 <body>
@@ -370,7 +372,7 @@ function vDash(){const t=today(),m=t.slice(0,7),a=isA(),mq=a?'':MP(),{mp}=amap(m
  const foot=kr.length>1?`<tr style="font-weight:700"><td class="l">Jumlah</td>${ad.map((d,i)=>`<td class="${dt(d)}">${cT[i].f?cT[i].s:(dt(d)==='m'?'-':'')}</td>`).join('')}<td>${gt}</td></tr>`:'';
  const rk=`<div class="card"><h3>Rekap Kehadiran Siswa${isSub()?' - '+esc(S.user.mapel):''}</h3><small style="color:var(--mu)">Bulan ${bl(m)}. Merah dan tanda - berarti hari libur. Sel kosong berarti belum ada presensi.</small><div class="tw" style="margin-top:8px"><table class="rc"><tr><th class="l">${kr.length>1?'Rombel':'Kelas'}</th>${ad.map(d=>`<th class="${dt(d)}" title="${esc(LIBUR[d]||'')}">${+d.slice(8)}</th>`).join('')}</tr>${body}</table></div>${libHtml(m)}</div>`;
  const lg=k?'':'<div class="lg">'+S.kelas.map(x=>`<span><i style="background:${kc(x)}"></i>${esc(x)}</span>`).join('')+'</div>',ch=k?200:S.kelas.length*30+70;
- return greetCard()+`<div class="hero"><h1>Ruang Kelasku</h1><p>Absen Online Siswa/i ${esc(SK)}</p></div>`+al+`<div class="grid"><div class="stat"><b>${P.length}</b><span>Total siswa</span></div><div class="stat" style="border-color:#2f6fdb"><b>${L}</b><span>Laki-laki</span></div><div class="stat" style="border-color:#ec4899"><b>${P.length-L}</b><span>Perempuan</span></div>${card4}</div>`+rk+
+ return greetCard()+`<div class="hero"><h1>Ruang Kelasku</h1><p>Absen Online Siswa/i ${esc(SK)}</p></div>`+al+`<div class="grid dst"><div class="stat"><b>${P.length}</b><span>Total siswa</span></div><div class="stat" style="border-color:#2f6fdb"><b>${L}</b><span>Laki-laki</span></div><div class="stat" style="border-color:#ec4899"><b>${P.length-L}</b><span>Perempuan</span></div>${card4}</div>`+rk+
  `<div class="card"><h3>Statistik Jumlah Siswa</h3><div id="stc"></div></div>`}
 function chartsInit(){Chart.defaults.color=getComputedStyle(document.body).color;Chart.defaults.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--bd');
 stRender();
